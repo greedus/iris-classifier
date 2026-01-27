@@ -28,3 +28,7 @@ Install dependencies and run training:
 pip install -r requirements.txt
 python src/train.py
 ```
+Optional training arguments:
+```bash
+python src/train.py --test_size 0.2 --random_state 42
+```
