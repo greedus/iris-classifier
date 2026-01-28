@@ -7,7 +7,7 @@ Builds a decision-tree classifier on the classic Iris dataset using scikit-learn
 ## Quick start
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/iris-classifier.git
+git clone https://github.com/greedus/iris-classifier.git
 cd iris-classifier
 python -m venv venv
 
