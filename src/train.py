@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import argparse
 import os
-
+import joblib
 
 
 def train_model(test_size:float, random_state:int):
@@ -32,8 +32,19 @@ def train_model(test_size:float, random_state:int):
     accuracy = accuracy_score(y_test, y_pred)
 
     cm = confusion_matrix(y_test, y_pred)
-    save_confusion_matrix(cm)    
+    save_confusion_matrix(cm)
+    save_model(model)
+    save_accuracy(accuracy)
     return accuracy
+
+def save_model(model, filename="outputs/iris_decision_tree_model.joblib"):
+    os.makedirs("outputs", exist_ok=True)
+    joblib.dump(model, filename)
+
+def save_accuracy(accuracy, filename="outputs/accuracy.txt"):
+    os.makedirs("outputs", exist_ok=True)
+    with open(filename, "w") as f:
+        f.write(f"Accuracy: {accuracy:.3f}\n")
 
 def save_confusion_matrix(cm, filename="outputs/confusion_matrix.png"):
     sns.heatmap(cm, annot=True, fmt='d')
@@ -43,6 +54,7 @@ def save_confusion_matrix(cm, filename="outputs/confusion_matrix.png"):
     os.makedirs("outputs", exist_ok=True)
     plt.savefig(filename)
     plt.close()
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
